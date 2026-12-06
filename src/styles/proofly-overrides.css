@@ -1,0 +1,60 @@
+/* Proofly visual kit — project overrides.
+   Imported after proofly-visuals.css and proofly-motion.css. Keep this file
+   small: it only fixes places where the kit's defaults clash with the app. */
+
+/* 1. The app is light-only: globals.css sets `color-scheme: light` and its ink,
+   cream and forest tokens have no dark variants. The kit swaps its own tokens to
+   a dark palette under prefers-color-scheme: dark, which would paint dark cards
+   and glass behind the app's dark text (measured 1.04:1). Pin the kit to the
+   light palette so the app stays readable in every OS theme. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pf-ink: #14181f;
+    --pf-mint: #e6f6ef;
+    --pf-mist: #f6f7f9;
+    --pf-line: #e4e7ec;
+    --pf-muted: #667085;
+    --pf-solid: #fff;
+    --pf-glass-bg: rgba(255, 255, 255, 0.62);
+    --pf-glass-bd: rgba(255, 255, 255, 0.78);
+    --pf-glass-hi: rgba(255, 255, 255, 0.92);
+    --pf-sh-1: 0 1px 2px rgba(20, 24, 31, 0.06), 0 4px 12px rgba(20, 24, 31, 0.06);
+    --pf-sh-2: 0 2px 4px rgba(20, 24, 31, 0.05), 0 10px 24px rgba(20, 24, 31, 0.09),
+      0 24px 48px rgba(20, 24, 31, 0.08);
+    --pf-sh-3: 0 4px 8px rgba(20, 24, 31, 0.06), 0 18px 36px rgba(20, 24, 31, 0.12),
+      0 40px 80px rgba(20, 24, 31, 0.12);
+  }
+}
+
+/* 2. Carousel dots: keep the 8px dot but give it a 24px touch target, which is
+   the minimum Lighthouse accepts. `background-clip: content-box` paints only
+   the 8px content box, so the visible dot is unchanged. */
+.pf-dot {
+  width: 24px;
+  height: 24px;
+  padding: 8px;
+  background-clip: content-box;
+}
+.pf-dot[aria-current="true"] {
+  width: 40px;
+}
+.pf-dots {
+  gap: 0;
+}
+
+/* 3. The kit sets `.pf-glass { position: relative }`. That rule is emitted after
+   Tailwind's utilities, so it silently beat `.absolute` on the floating hero
+   chips and turned them into full-width blocks under the image. Re-assert the
+   positioning the markup asks for. */
+.pf-glass.absolute {
+  position: absolute;
+}
+
+/* 4. Decorative blobs are light mint/green. At full strength on a dark band they
+   lift the background under white text to roughly 1.6:1, so dim them there. */
+.pf-decor--ink .pf-decor-blob {
+  opacity: 0.14;
+}
+.pf-decor--ink .pf-decor-dots {
+  opacity: 0.28;
+}

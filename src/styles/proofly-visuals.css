@@ -1,0 +1,63 @@
+/* Proofly visuals: import once in app/layout.tsx  ->  import "@/styles/proofly-visuals.css"; */
+:root {
+  --pf-green: #01B403; --pf-deep: #027A04; --pf-ink: #14181F;
+  --pf-mint: #E6F6EF; --pf-mist: #F6F7F9; --pf-line: #E4E7EC; --pf-muted: #667085;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --pf-mint: #10291F; --pf-mist: #0F1318; --pf-line: #2A313C; --pf-ink: #EEF1F5; --pf-muted: #98A2B3; }
+}
+.pf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- Loader: the "p" fills with green ---- */
+.pf-loader { display: inline-flex; flex-direction: column; align-items: center; gap: 12px; color: var(--pf-muted); font: 500 14px/1.3 system-ui, sans-serif; }
+.pf-loader--inline { flex-direction: row; gap: 0; vertical-align: middle; }
+.pf-loader--full { position: fixed; inset: 0; z-index: 60; justify-content: center; background: color-mix(in srgb, var(--pf-mist) 92%, transparent); backdrop-filter: blur(2px); }
+.pf-loader-svg { animation: pf-bob 1.6s ease-in-out infinite; }
+.pf-fill { transform-box: fill-box; animation: pf-fill 1.6s cubic-bezier(.65, 0, .35, 1) infinite; }
+@keyframes pf-fill {
+  0%   { transform: translateY(100%); opacity: 1; }
+  55%  { transform: translateY(0);    opacity: 1; }
+  82%  { transform: translateY(0);    opacity: 1; }
+  100% { transform: translateY(0);    opacity: 0; }
+}
+@keyframes pf-bob { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.pf-page-loading { min-height: 60vh; display: grid; place-items: center; }
+
+/* ---- Skeletons ---- */
+.pf-skel { display: block; background: linear-gradient(90deg, var(--pf-line) 25%, color-mix(in srgb, var(--pf-line) 55%, transparent) 50%, var(--pf-line) 75%); background-size: 200% 100%; animation: pf-shimmer 1.4s linear infinite; }
+@keyframes pf-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.pf-skel-card { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--pf-line); border-radius: 16px; margin: 12px 0; }
+.pf-skel-row { display: flex; gap: 10px; align-items: center; }
+.pf-skel-col { display: grid; gap: 6px; flex: 1; }
+
+/* ---- Shop chip, outcome, stars, empty state ---- */
+.pf-shop { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid var(--pf-line); border-radius: 999px; font: 600 12px/1.4 system-ui, sans-serif; color: var(--pf-ink); background: var(--pf-mist); }
+.pf-shop-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pf-green); }
+.pf-outcome { display: inline-flex; align-items: center; gap: 6px; font: 600 13px/1 system-ui, sans-serif; }
+.pf-stars { display: inline-flex; gap: 2px; vertical-align: middle; }
+.pf-empty { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 28px 16px; }
+.pf-empty h3 { margin: 4px 0 0; font-size: 18px; }
+.pf-empty p { margin: 0; color: var(--pf-muted); max-width: 32ch; }
+
+/* ---- Decorations ---- */
+.pf-decor { position: relative; overflow: hidden; isolation: isolate; }
+.pf-decor-content { position: relative; z-index: 1; }
+.pf-decor-blob { position: absolute; z-index: 0; pointer-events: none; background-repeat: no-repeat; background-size: contain; }
+.pf-decor-blob--a { width: 420px; height: 390px; top: -120px; right: -140px; background-image: url("/decor/blob-mint.svg"); }
+.pf-decor-blob--b { width: 360px; height: 335px; bottom: -120px; left: -140px; background-image: url("/decor/blob-green.svg"); }
+.pf-decor-dots { position: absolute; z-index: 0; pointer-events: none; top: 24px; left: 16px; width: 110px; height: 110px; background: url("/decor/dots.svg") no-repeat / contain; opacity: .8; }
+.pf-wave { height: 60px; background: url("/decor/wave-divider.svg") no-repeat bottom / 100% 100%; }
+.pf-confetti { position: fixed; inset: 0; z-index: 70; pointer-events: none; background: url("/decor/confetti-checks.svg") no-repeat center 30% / min(120vw, 720px); animation: pf-pop 1.8s ease-out forwards; }
+@keyframes pf-pop { 0% { opacity: 0; transform: scale(.7); } 15% { opacity: 1; transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(24px); } }
+
+/* ---- Gentle entrance and hover motion ---- */
+.pf-rise { animation: pf-rise .5s ease-out both; }
+@keyframes pf-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.pf-float { animation: pf-float 6s ease-in-out infinite; }
+@keyframes pf-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-loader-svg, .pf-skel, .pf-rise, .pf-float, .pf-confetti { animation: none; }
+  .pf-fill { animation: none; transform: none; opacity: 1; }
+  .pf-confetti { opacity: 0; }
+}

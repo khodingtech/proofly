@@ -1,0 +1,23 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "incremental": false,
+    "isolatedModules": false,
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": ".test-dist",
+    "rootDir": ".",
+    "types": ["node"]
+  },
+  "include": [
+    "tests/**/*.ts",
+    "src/lib/trust.ts",
+    "src/lib/integrity.ts",
+    "src/lib/types.ts",
+    "src/lib/store.ts",
+    "src/lib/verification.ts",
+    "seed/demo-data.json"
+  ],
+  "exclude": ["node_modules", ".next", ".test-dist"]
+}

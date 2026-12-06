@@ -1,0 +1,107 @@
+/* Proofly motion + glass. Import after proofly-visuals.css.
+   Rules: animate only transform and opacity. Glass only on chrome (nav, controls, floating chips, sheets),
+   never behind long text. Solid fallbacks are built in. */
+:root {
+  --pf-glass-bg: rgba(255, 255, 255, .62); --pf-glass-bd: rgba(255, 255, 255, .78); --pf-glass-hi: rgba(255, 255, 255, .92);
+  --pf-solid: #fff; --pf-blur: 16px;
+  --pf-sh-1: 0 1px 2px rgba(20, 24, 31, .06), 0 4px 12px rgba(20, 24, 31, .06);
+  --pf-sh-2: 0 2px 4px rgba(20, 24, 31, .05), 0 10px 24px rgba(20, 24, 31, .09), 0 24px 48px rgba(20, 24, 31, .08);
+  --pf-sh-3: 0 4px 8px rgba(20, 24, 31, .06), 0 18px 36px rgba(20, 24, 31, .12), 0 40px 80px rgba(20, 24, 31, .12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pf-glass-bg: rgba(24, 29, 37, .58); --pf-glass-bd: rgba(255, 255, 255, .12); --pf-glass-hi: rgba(255, 255, 255, .09);
+    --pf-solid: #181D25;
+    --pf-sh-1: 0 1px 2px rgba(0, 0, 0, .35), 0 4px 12px rgba(0, 0, 0, .3);
+    --pf-sh-2: 0 2px 4px rgba(0, 0, 0, .3), 0 10px 24px rgba(0, 0, 0, .4), 0 24px 48px rgba(0, 0, 0, .35);
+    --pf-sh-3: 0 4px 8px rgba(0, 0, 0, .35), 0 18px 36px rgba(0, 0, 0, .45), 0 40px 80px rgba(0, 0, 0, .4);
+  }
+}
+@media (max-width: 480px) { :root { --pf-blur: 10px; } }
+
+/* ---- Glass ---- */
+.pf-glass {
+  position: relative; border-radius: 20px; color: var(--pf-ink);
+  background: linear-gradient(135deg, var(--pf-glass-hi), var(--pf-glass-bg) 45%);
+  border: 1px solid var(--pf-glass-bd);
+  box-shadow: var(--pf-sh-2), inset 0 1px 0 var(--pf-glass-hi);
+  -webkit-backdrop-filter: blur(var(--pf-blur)) saturate(1.5); backdrop-filter: blur(var(--pf-blur)) saturate(1.5);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .pf-glass { background: var(--pf-solid); } }
+@media (prefers-reduced-transparency: reduce) { .pf-glass { background: var(--pf-solid); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+.pf-nav { position: sticky; top: 0; z-index: 40; border-radius: 0; border-width: 0 0 1px; box-shadow: var(--pf-sh-1); }
+
+/* ---- Solid cards with realistic depth (use these for review text) ---- */
+.pf-card { background: var(--pf-solid); border: 1px solid var(--pf-line); border-radius: 18px; box-shadow: var(--pf-sh-1); }
+@media (hover: hover) {
+  .pf-card { transition: transform .25s ease, box-shadow .25s ease; }
+  .pf-card:hover { transform: translateY(-4px); box-shadow: var(--pf-sh-2); }
+}
+.pf-depth-1 { box-shadow: var(--pf-sh-1); } .pf-depth-2 { box-shadow: var(--pf-sh-2); } .pf-depth-3 { box-shadow: var(--pf-sh-3); }
+
+/* ---- Buttons ---- */
+.pf-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border: 0; border-radius: 14px; cursor: pointer;
+  font: 700 15px/1.2 system-ui, sans-serif; color: #fff; text-decoration: none;
+  background: linear-gradient(180deg, #028A04, #026F03);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -2px 0 rgba(0, 0, 0, .14), 0 5px 0 #025A03, 0 12px 20px rgba(2, 122, 4, .28);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.pf-btn:active { transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 2px 0 #025A03, 0 5px 10px rgba(2, 122, 4, .25); }
+.pf-btn:focus-visible, .pf-arrow:focus-visible, .pf-dot:focus-visible, .pf-track:focus-visible { outline: 3px solid var(--pf-green); outline-offset: 3px; }
+.pf-btn[disabled] { opacity: .65; cursor: not-allowed; }
+.pf-btn--glass { color: var(--pf-ink); background: linear-gradient(135deg, var(--pf-glass-hi), var(--pf-glass-bg)); border: 1px solid var(--pf-glass-bd); box-shadow: var(--pf-sh-1); -webkit-backdrop-filter: blur(var(--pf-blur)); backdrop-filter: blur(var(--pf-blur)); }
+
+/* ---- Aurora hero background (gradients only, cheap on phones) ---- */
+.pf-aurora { position: relative; isolation: isolate; overflow: hidden; background: var(--pf-mist); }
+.pf-aurora::before, .pf-aurora::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; will-change: transform; }
+.pf-aurora::before { width: 560px; height: 560px; top: -180px; left: -160px; background: radial-gradient(circle, rgba(1, 180, 3, .28), transparent 68%); animation: pf-drift 18s ease-in-out infinite alternate; }
+.pf-aurora::after { width: 520px; height: 520px; bottom: -200px; right: -140px; background: radial-gradient(circle, rgba(245, 165, 36, .22), transparent 68%); animation: pf-drift 22s ease-in-out infinite alternate-reverse; }
+@keyframes pf-drift { to { transform: translate3d(60px, 40px, 0) scale(1.15); } }
+
+/* ---- 3D tilt ---- */
+.pf-tilt { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; position: relative; border-radius: 24px; transform-style: preserve-3d; transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .2s ease-out; will-change: transform; }
+.pf-tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .2s; background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, .35), transparent 55%); }
+.pf-tilt:hover::after { opacity: 1; }
+.pf-tilt-z { transform: translateZ(36px); }
+@media (hover: none), (prefers-reduced-motion: reduce) { .pf-tilt { transform: none; transition: none; } .pf-tilt::after { display: none; } .pf-tilt-z { transform: none; } }
+
+/* ---- Scroll reveal ---- */
+.pf-js .pf-reveal:not(.is-in) { opacity: 0; transform: translateY(18px); }
+.pf-reveal { transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+
+/* ---- Carousel ---- */
+.pf-carousel { position: relative; }
+.pf-track { position: relative; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding: 6px 2px 20px; }
+.pf-track::-webkit-scrollbar { display: none; }
+.pf-slide { flex: 0 0 var(--pf-slide-w, 100%); min-width: 0; scroll-snap-align: center; }
+.pf-carousel[data-variant="cards"] { --pf-slide-w: 82%; }
+@media (min-width: 640px) { .pf-carousel[data-variant="cards"] { --pf-slide-w: 46%; } }
+@media (min-width: 1024px) { .pf-carousel[data-variant="cards"] { --pf-slide-w: 31%; } }
+.pf-carousel-ui { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 2px; }
+.pf-arrow { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; cursor: pointer; }
+.pf-arrow[disabled] { opacity: .4; cursor: default; }
+.pf-dots { display: flex; gap: 8px; align-items: center; }
+.pf-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; cursor: pointer; background: var(--pf-line); transition: width .25s ease, background .25s ease; }
+.pf-dot[aria-current="true"] { width: 24px; background: var(--pf-green); }
+
+/* ---- Marquee ---- */
+.pf-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.pf-marquee-track { display: flex; width: max-content; animation: pf-marquee var(--pf-marquee-s, 30s) linear infinite; }
+.pf-marquee-group { display: flex; gap: 12px; padding-right: 12px; align-items: center; }
+.pf-marquee:hover .pf-marquee-track { animation-play-state: paused; }
+@keyframes pf-marquee { to { transform: translateX(-50%); } }
+
+/* ---- Scroll parallax (progressive: only where supported) ---- */
+@supports (animation-timeline: scroll()) {
+  .pf-parallax { animation: pf-par linear both; animation-timeline: scroll(root); animation-range: 0 700px; }
+  @keyframes pf-par { to { transform: translateY(-60px); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-aurora::before, .pf-aurora::after, .pf-marquee-track, .pf-parallax { animation: none; }
+  .pf-reveal, .pf-js .pf-reveal:not(.is-in) { opacity: 1; transform: none; transition: none; }
+  .pf-track { scroll-behavior: auto; }
+  .pf-marquee { overflow-x: auto; }
+  .pf-btn, .pf-card, .pf-dot { transition: none; }
+}
