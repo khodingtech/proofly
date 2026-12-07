@@ -1,8 +1,10 @@
 import { ReviewCardSkeleton, Skeleton } from "@/components/Skeleton";
+import { LoadingBeam } from "@/components/LoadingBeam";
 
 export default function Loading() {
   return (
     <div className="container-page py-8 md:py-12" aria-busy="true">
+      <LoadingBeam />
       <p className="pf-sr">Loading product</p>
       <div className="grid gap-6 rounded-3xl border border-ink/10 bg-white p-5 md:grid-cols-[260px_1fr] md:p-7">
         <Skeleton h={260} r={16} />
