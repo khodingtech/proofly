@@ -1,6 +1,28 @@
-# Proofly
+<p align="center">
+  <img src="Proofly_Logo_Kit/png/proofly-icon-512.png" width="144" alt="Official Proofly green mark">
+</p>
 
-**Know if it works. Know if it's legit.**
+<h1 align="center">Proofly</h1>
+
+<p align="center">
+  <strong>Know if it works. Know if it's legit.</strong><br>
+  Khoding Technologies · South Africa
+</p>
+
+<p align="center">
+  <a href="#what-is-in-this-build"><img src="https://img.shields.io/badge/Version-0.1.0-01b403?style=flat-square" alt="Version: 0.1.0"></a>
+  <a href="#limitations"><img src="https://img.shields.io/badge/Stage-MVP-3b8c42?style=flat-square" alt="Stage: MVP"></a>
+  <a href="#supabase-mode"><img src="https://img.shields.io/badge/Stack-Next.js%20%2B%20Supabase-3178c6?style=flat-square" alt="Stack: Next.js + Supabase"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Proprietary-555555?style=flat-square" alt="License: Proprietary"></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start-demo-mode"><strong>Try the demo</strong></a> ·
+  <a href="#what-is-in-this-build">Features</a> ·
+  <a href="#trust-intelligence-engine">Trust engine</a> ·
+  <a href="#tests">Tests</a> ·
+  <a href="LICENSE">License</a>
+</p>
 
 Proofly is an evidence-first product review and discount-code community for South African online shoppers. It began as a working MVP and now includes the **Phase 2 Trust Intelligence & Verification Engine**: real evidence verification, anti-manipulation investigations, explainable scoring, upgraded tiers and a moderator intelligence centre.
 
