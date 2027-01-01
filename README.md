@@ -6,6 +6,9 @@ Proofly is an evidence-first product review and discount-code community for Sout
 
 The principle behind every screen is simple: **money never changes a rating.** Affiliate and sponsored content is labelled, ranking is driven by reviewer trust and evidence, and shops cannot buy placement.
 
+**Status:** Development MVP (package version 0.1.0); live production validation is not established.
+**License:** [Proprietary — all rights reserved](LICENSE). Third-party components retain their own license terms.
+
 ---
 
 ## What is in this build
